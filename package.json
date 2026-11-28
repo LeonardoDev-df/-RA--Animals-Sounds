@@ -1,0 +1,8 @@
+{
+  "name": "ra-animals-sound",
+  "private": true,
+  "description": "RA Animals Sound — site estático (sem etapa de build).",
+  "engines": {
+    "node": "26.x"
+  }
+}
