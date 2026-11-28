@@ -228,7 +228,6 @@
     } else {
       carregarModelo(id);
     }
-    if (trocou && RAS.Ficha.adAutomatica() && !RAS.Narracao.falando(id)) RAS.Narracao.falar(animal);
 
     if (RAS.Album.marcar(id)) {
       atualizarAlbum();

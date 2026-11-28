@@ -319,7 +319,6 @@
       '<div class="ficha__cabecalho">' +
         '<span class="ficha__emoji" aria-hidden="true"></span>' +
         '<div class="ficha__titulos"><h2 class="ficha__nome"></h2><p class="ficha__cientifico"></p></div>' +
-        '<button class="botao-ad" type="button" aria-pressed="false" title="Audiodescrição automática">AD</button>' +
         '<button class="botao-icone ficha__expandir" type="button" aria-expanded="false" aria-label="Mostrar informações">' + icone("info") + "</button>" +
       "</div>" +
       '<div class="ficha__detalhes" hidden>' +
@@ -349,7 +348,6 @@
     this.btnSom = container.querySelector('[data-acao="som"]');
     this.btnFalar = container.querySelector('[data-acao="falar"]');
     this.btnExpandir = container.querySelector(".ficha__expandir");
-    this.btnAD = container.querySelector(".botao-ad");
     this.detalhes = container.querySelector(".ficha__detalhes");
 
     this.btnSom.addEventListener("click", function () {
@@ -365,15 +363,6 @@
     this.btnExpandir.addEventListener("click", function () {
       self.expandir(self.detalhes.hidden);
     });
-    this.btnAD.addEventListener("click", function () {
-      var ligado = !Preferencias.ler("ad-auto", false);
-      Preferencias.salvar("ad-auto", ligado);
-      self.atualizarAD();
-      Aviso(ligado
-        ? "<strong>Audiodescrição automática ligada</strong><span>A descrição toca sozinha quando um animal aparece</span>"
-        : "<strong>Audiodescrição automática desligada</strong>");
-      if (ligado && self.animal && !Narracao.falando()) Narracao.falar(self.animal);
-    });
     container.querySelector(".interacoes").addEventListener("click", function (e) {
       var b = e.target.closest("[data-interacao]");
       if (!b || !self.animal) return;
@@ -382,16 +371,12 @@
     });
     Sons.aoMudar(function () { self.atualizarBotoes(); });
     Narracao.aoMudar(function () { self.atualizarBotoes(); });
-    this.atualizarAD();
     if ("ResizeObserver" in window) {
       new ResizeObserver(function () {
         document.documentElement.style.setProperty("--altura-ficha", container.offsetHeight + "px");
       }).observe(container);
     }
   }
-
-  /** Audiodescrição automática ligada? */
-  Ficha.adAutomatica = function () { return Preferencias.ler("ad-auto", false); };
 
   Ficha.prototype.mostrar = function (animal) {
     if (this.animal && this.animal.id !== animal.id) {
@@ -423,12 +408,6 @@
     this.btnExpandir.setAttribute("aria-expanded", String(!!abrir));
     this.btnExpandir.setAttribute("aria-label", abrir ? "Ocultar informações" : "Mostrar informações");
     this.btnExpandir.innerHTML = icone(abrir ? "fechar" : "info");
-  };
-
-  Ficha.prototype.atualizarAD = function () {
-    var ligado = Ficha.adAutomatica();
-    this.btnAD.setAttribute("aria-pressed", String(ligado));
-    this.btnAD.setAttribute("aria-label", "Audiodescrição automática " + (ligado ? "ligada" : "desligada"));
   };
 
   Ficha.prototype.atualizarBotoes = function () {

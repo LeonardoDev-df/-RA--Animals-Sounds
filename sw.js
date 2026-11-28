@@ -3,7 +3,7 @@
  * - Modelos 3D, marcadores, ícones e bibliotecas (CDN): cache primeiro (arquivos grandes que mudam pouco).
  * Ao mudar arquivos do site, aumente VERSAO para limpar o cache antigo.
  */
-const VERSAO = "ras-v2";
+const VERSAO = "ras-v3";
 const CACHE_APP = VERSAO + "-app";
 const CACHE_ARQUIVOS = VERSAO + "-arquivos";
 

@@ -17,7 +17,10 @@ body.experiencia {
 
 /* AR.js cria o vídeo da câmera e um popup de erro próprio — usamos o nosso. */
 #error-popup { display: none !important; }
-.experiencia--ar a-scene { position: fixed !important; inset: 0; }
+/* O AR.js redimensiona o <body> para o tamanho do vídeo (com margem negativa para centralizar)
+   e a cena acompanha o body. Se o body ficar "fixed", o deslocamento é aplicado duas vezes
+   e a câmera aparece só em parte da tela. */
+body.experiencia--ar { position: static; inset: auto; }
 .a-enter-vr, .a-orientation-modal { display: none !important; }
 
 /* ---------- Telas cheias (início / erro) ---------- */
@@ -433,24 +436,6 @@ body.experiencia {
   .experiencia--3d .dica-gestos { bottom: 28px; left: auto; right: 24px; transform: none; animation: none; }
 }
 
-/* ---------- Audiodescrição automática (botão AD) ---------- */
-.botao-ad {
-  flex: none;
-  height: 34px;
-  padding: 0 10px;
-  border: 2px solid var(--borda);
-  border-radius: 999px;
-  background: var(--branco);
-  color: var(--texto-suave);
-  font: 800 0.8rem var(--fonte-texto);
-  letter-spacing: 0.04em;
-  cursor: pointer;
-}
-.botao-ad[aria-pressed="true"] {
-  border-color: var(--verde-700);
-  background: var(--verde-700);
-  color: var(--branco);
-}
 .ficha__descricao { margin: 0 0 10px; font-size: 0.95rem; }
 
 /* ---------- Painel de interação ---------- */

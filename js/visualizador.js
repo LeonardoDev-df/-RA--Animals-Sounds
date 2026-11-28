@@ -132,7 +132,6 @@
     $("carregando").classList.add("carregando-3d--visivel");
     modelo.removeAttribute("gltf-model");
     carregado = false;
-    if (RAS.Ficha.adAutomatica()) RAS.Narracao.falar(animal);
 
     RAS.Carregador.obter(animal.modelo, function (p) {
       if (meu === pedido && p != null) $("carregando-barra").style.width = Math.round(p * 100) + "%";
