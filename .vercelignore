@@ -1,0 +1,4 @@
+# Arquivos-fonte que não precisam ir para o site (o site usa as versões otimizadas em modelos/)
+arquivos 3d/
+tools/
+README.md

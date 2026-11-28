@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2e24" />
+  <title>Animais em 3D · RA Animals Sound</title>
+  <meta name="description" content="Gire, aproxime e ouça os animais em 3D, sem precisar de marcador." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/icones/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="RA Animais" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/experiencia.css" />
+  <script src="js/navegador.js"></script>
+</head>
+<body class="experiencia experiencia--3d">
+  <header class="barra-topo">
+    <a class="botao-icone botao-vidro" href="./" aria-label="Voltar ao início" id="btn-voltar"></a>
+    <nav class="seletor" id="seletor" aria-label="Escolha um animal"></nav>
+    <a class="botao-icone botao-vidro" href="ar.html" aria-label="Abrir realidade aumentada" id="btn-ar"></a>
+  </header>
+
+  <div id="palco" class="palco"></div>
+
+  <div class="carregando-3d" id="carregando" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="carregando-texto">Carregando…</span>
+    <span class="barra-progresso"><span id="carregando-barra"></span></span>
+  </div>
+
+  <div class="controles-3d">
+    <button class="botao-icone botao-vidro" type="button" id="btn-anterior" aria-label="Animal anterior"></button>
+    <button class="botao-icone botao-vidro" type="button" id="btn-girar" aria-label="Parar giro automático" aria-pressed="true"></button>
+    <button class="botao-icone botao-vidro" type="button" id="btn-proximo" aria-label="Próximo animal"></button>
+  </div>
+  <p class="dica-gestos" id="dica-gestos">Toque no animal para fazer carinho · Arraste para girar · Use + e − para o tamanho</p>
+
+  <section id="ficha" aria-label="Informações do animal"></section>
+
+  <script src="js/animais.js"></script>
+  <script src="js/nucleo.js"></script>
+  <script src="js/visualizador.js"></script>
+  <script src="js/instalar.js"></script>
+</body>
+</html>

@@ -1,266 +1,188 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
-        <title>RA ANIMALS SOUND</title>
-        <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-        <!-- Font Awesome icons (free version)-->
-        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
-        <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
-        <!-- Core theme CSS (includes Bootstrap)-->
-        <link href="css/styles.css" rel="stylesheet" />
-        <!-- AR.JS-->
-        <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
-        <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script> 
-       
-    </head>
-    <body id="page-top">
-        <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg bg-secondary text-uppercase fixed-top" id="mainNav">
-            <div class="container">
-                <a class="navbar-brand" href="#page-top">bem vindo</a>
-                <button class="navbar-toggler text-uppercase font-weight-bold bg-primary text-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                    Menu
-                    <i class="fas fa-bars"></i>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarResponsive">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded"  href="./arjs.html">Iniciar Realidade Aumentada</a></li>
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#portfolio">página de instruções</a></li>
-                        <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#about">Sobre</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-        <!-- Masthead-->
-        <header class="masthead bg-primary text-white text-center">
-            <div class="container d-flex align-items-center flex-column">
-                <!-- Masthead Avatar Image-->
-                <img class="masthead-avatar mb-5" src="assets/img/portfolio/dog.jpg" alt="..." />
-                <!-- Masthead Heading-->
-                <h1 class="masthead-heading text-uppercase mb-0">RA ANIMALS SOUND</h1>
-                <!-- Icon Divider-->
-                <div class="divider-custom divider-light">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-              
-                <!-- Masthead Subheading-->
-                <p class="masthead-subheading font-weight-light mb-0">Este projeto utiliza realidade aumentada (RA) para tornar o aprendizado mais divertido e interativo.</p>
-                <p class="masthead-subheading font-weight-light mb-0">Explore animais em 3D: acesse o sistema clique em “Iniciar realidade aumentada”, 
-                    após aponte a câmera do seu smartphone para os marcadores, que estão representados pelos animais no cartaz. Em instantes, 
-                    você mergulhará em uma experiência interativa e envolvente, onde poderá descobrir mais sobre essas criaturas fascinantes.</p>
-            
-            </div>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2e24" />
+  <title>RA Animals Sound · Animais em 3D com realidade aumentada</title>
+  <meta name="description" content="Aponte a câmera do celular para os marcadores e veja animais em 3D com sons reais e curiosidades. Projeto educativo gratuito de realidade aumentada." />
+  <meta name="author" content="Leonardo Lopes" />
+  <meta property="og:title" content="RA Animals Sound" />
+  <meta property="og:description" content="Animais em 3D que saltam do papel, com sons reais e curiosidades." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ra-animals-sounds.vercel.app/" />
+  <meta property="og:image" content="https://ra-animals-sounds.vercel.app/assets/img/portfolio/dog.jpg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/icones/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="RA Animais" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/inicio.css" />
+  <script src="js/navegador.js"></script>
+</head>
+<body>
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <div class="container topo__linha">
+      <a class="marca" href="#inicio" aria-label="RA Animals Sound — início">
+        <span class="marca__selo" aria-hidden="true">🦁</span>
+        <span>RA Animals <strong>Sound</strong></span>
+      </a>
+      <button class="botao-icone topo__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#animais">Animais</a>
+        <a href="#marcadores">Marcadores</a>
+        <a href="#sobre">Sobre</a>
+        <button class="btn btn-contorno-claro menu__instalar" type="button" data-instalar hidden>Instalar app</button>
+        <a class="btn btn-primario menu__cta" href="ar.html">Iniciar RA</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Destaque -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grade">
+        <div class="hero__texto">
+          <p class="sobretitulo">Realidade aumentada para aprender brincando</p>
+          <h1>Animais em 3D que <span class="destaque">saltam do papel</span></h1>
+          <p class="hero__lead">Aponte a câmera do celular para um marcador e veja crocodilos, golfinhos, elefantes e outros animais aparecerem na sua frente — com sons reais e curiosidades narradas.</p>
+          <div class="hero__acoes">
+            <a class="btn btn-primario btn-grande" href="ar.html">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              Iniciar realidade aumentada
+            </a>
+            <a class="btn btn-contorno-claro btn-grande" href="visualizador.html">Ver animais em 3D</a>
+          </div>
+          <button class="link-instalar" type="button" data-instalar hidden>
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7m0 0l-3-3m3 3l3-3M10 18.5h4"/></svg>
+            Instalar no celular como app
+          </button>
+          <ul class="hero__selos">
+            <li><strong id="total-animais">10</strong> animais em 3D</li>
+            <li>Sons reais</li>
+            <li>Audiodescrição</li>
+            <li>Grátis</li>
+          </ul>
+        </div>
+        <div class="hero__visual" aria-hidden="true">
+          <div class="cartaz">
+            <img src="marcadores/Pantera.png" alt="" width="512" height="512" />
+          </div>
+          <span class="flutuante flutuante--1">🐆</span>
+          <span class="flutuante flutuante--2">🐬</span>
+          <span class="flutuante flutuante--3">🐘</span>
+          <span class="raio-camera"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="secao" id="como-funciona">
+      <div class="container">
+        <header class="secao__cabecalho">
+          <p class="sobretitulo">Como funciona</p>
+          <h2>Três passos para começar</h2>
         </header>
-       
-        <!-- About Section-->
-        <section class="page-section bg-secondary text-white mb-0" id="portfolio">
-            <div class="container">
-                <!-- About Section Heading-->
-                <h2 class="page-section-heading text-center text-uppercase text-white">Instruções do RA Animals Sound</h2>
-                <!-- Icon Divider-->
-                <div class="divider-custom divider-light">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-                <!-- About Section Content
-                <div class="row">
-                    <div class="col-lg-4 ms-auto"><p class="lead">Este projeto foi criado com o objetivo de tornar o aprendizado mais envolvente e divertido, permitindo que as crianças associem sons de animais às suas imagens correspondentes. Aqui estão alguns exemplos:</p></div>
-                    <div class="col-lg-4 me-auto"><p class="lead">You can create your own custom avatar for the masthead, change the icon in the dividers, and add your email address to the contact form to make it fully functional!</p></div>
-                </div>
-                -->
-                <div class="row">
-                    <div class="page-section-heading text-center text-uppercase text-white mb-0">
-                        <p class="lead">Para acessar o sistema, basta usar a câmera do seu smartphone para escanear o QR code fornecido.
-                             Certifique-se de que está usando o navegador Google Chrome para uma visualização ideal dos animais. Uma vez escaneado o código,
-                            você será imerso em um mundo de realidade aumentada, onde poderá interagir com animais em 3D e descobrir 
-                            informações fascinantes sobre eles. Prepare-se para uma jornada educativa e envolvente!
-                        </p>
-                        <p class="lead">Abaixo verá o botão de download dos marcadores do animais para imprimir e usar da forma que quiser, tenha uma boa diversão.
-                        </p>
-                        </br>
-                    </br>
-                    </div>
-               </div>
-                <!-- About Section Button-->
-                <div class="text-center mt-4">
-                    <a class="btn btn-xl btn-outline-light" href="Marcadores.pdf">
-                        <i class="fas fa-download me-2"></i>
-                        Download!
-                    </a>
-                </div>
-            </div>
-        </section>
+        <ol class="passos">
+          <li class="passo">
+            <span class="passo__icone" aria-hidden="true">🖨️</span>
+            <h3>Imprima os marcadores</h3>
+            <p>Baixe o PDF com os marcadores dos animais ou abra-os em outra tela, como um computador ou tablet.</p>
+          </li>
+          <li class="passo">
+            <span class="passo__icone" aria-hidden="true">📱</span>
+            <h3>Abra no Google Chrome</h3>
+            <p>No celular, acesse este site pelo Chrome, toque em <strong>Iniciar realidade aumentada</strong> e permita o uso da câmera.</p>
+          </li>
+          <li class="passo">
+            <span class="passo__icone" aria-hidden="true">✨</span>
+            <h3>Aponte e interaja</h3>
+            <p>O animal aparece sobre o marcador. Gire, aumente, ouça o som, descubra curiosidades e complete seu álbum.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-         <!-- Portfolio Section-->
-         <section class="page-section portfolio" id="about">
-            <div class="container">
-                <!-- Portfolio Section Heading-->
-                <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0">História do RA Animals Sound</h2>
-                <!-- Icon Divider-->
-                <div class="divider-custom">
-                    <div class="divider-custom-line"></div>
-                    <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                    <div class="divider-custom-line"></div>
-                </div>
-                <!-- About Section Content-->
-                <div class="row">
-                    <div class="page-section-heading text-center text-uppercase text-secondary mb-0"><p class="lead">Este projeto foi criado com o objetivo de tornar o aprendizado mais envolvente e divertido, permitindo que as crianças associem sons de animais às suas imagens correspondentes. Aqui estão alguns exemplos:</p></div>
-               </div>
-                <!-- Portfolio Grid Items-->
-                <div class="row justify-content-center">
-                    <!-- Portfolio Item 1-->
-                    <div class="col-md-6 col-lg-4 mb-5">
-                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal1">
-                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
-                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
-                            </div>
-                            <img class="img-fluid" src="assets/images/cachorro-adulto.jpg" alt="..." />
-                        </div>
-                    </div>
-                    <!-- Portfolio Item 2-->
-                    <div class="col-md-6 col-lg-4 mb-5">
-                        <div class="portfolio-item mx-auto" data-bs-toggle="modal" data-bs-target="#portfolioModal2">
-                            <div class="portfolio-item-caption d-flex align-items-center justify-content-center h-100 w-100">
-                                <div class="portfolio-item-caption-content text-center text-white"><i class="fas fa-plus fa-3x"></i></div>
-                            </div>
-                            <img class="img-fluid" src="assets/images/croco.jpg" alt="..." />
-                        </div>
-                    </div>
-                   
-                </div>
-            </div>
-        </br>
-    </br>
-        </section>
-        
-        <!-- Footer-->
-        <footer class="footer text-center">
-            <div class="container">
-                <div class="row">
-                    <!-- Footer Location-->
-                    <div class="col-lg-4 mb-5 mb-lg-0">
-                        <!-- Masthead Avatar Image -->
-                        <img class="img-fluids mb-4" src="assets/img/portfolio/images.png" alt="Imagem de um cachorro" />
-                        
-                    </div>
-                    <!-- Footer Social Icons-->
-                    <div class="col-lg-4 mb-5 mb-lg-0">
-                        <h4 class="text-uppercase mb-4">Informações de Contato</h4>
-                        <a class="btn btn-outline-light btn-social mx-1" href="https://github.com/LeonardoDev-df"><i class="fab fa-github fa-2x"></i></a>
-                        <a class="btn btn-outline-light btn-social mx-1" href="https://www.linkedin.com/in/leonardo-lopes-borges/"><i class="fab fa-fw fa-linkedin-in"></i></a>
-                    </div>
-                    <!-- Footer About Text
-                    <div class="col-lg-4">
-                        <h4 class="text-uppercase mb-4">About Freelancer</h4>
-                        <p class="lead mb-0">
-                            Freelance is a free to use, MIT licensed Bootstrap theme created by
-                            <a href="http://startbootstrap.com">Start Bootstrap</a>
-                            .
-                        </p>
-                    </div>
-                    -->
-                </div>
-            </div>
-        </footer>
-        <!-- Copyright Section-->
-        <div class="copyright py-4 text-center text-white">
-            <div class="container"><small>&copy; 2023 Copyright. All right reserved. Develop by Leonardo Lopes.</small></div>
+    <!-- Animais -->
+    <section class="secao secao--clara" id="animais">
+      <div class="container">
+        <header class="secao__cabecalho">
+          <p class="sobretitulo">Conheça os animais</p>
+          <h2>Quem você vai encontrar</h2>
+          <p>Toque em <strong>Ouvir</strong> para escutar o som de cada animal ou abra o modelo em 3D direto no navegador, sem precisar de marcador.</p>
+        </header>
+        <ul class="grade-animais" id="grade-animais"></ul>
+      </div>
+    </section>
+
+    <!-- Marcadores -->
+    <section class="secao" id="marcadores">
+      <div class="container marcadores">
+        <div class="marcadores__texto">
+          <p class="sobretitulo">Material para imprimir</p>
+          <h2>Baixe os marcadores</h2>
+          <p>Cada marcador faz um animal diferente aparecer. Imprima em papel branco, de preferência em tamanho grande (pelo menos 8 cm), e mantenha a borda preta inteira e sem dobras.</p>
+          <div class="marcadores__acoes">
+            <a class="btn btn-primario btn-grande" href="Marcadores.pdf" download>
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>
+              Baixar PDF
+            </a>
+            <a class="btn btn-secundario btn-grande" href="marcadores.html">Ver na tela</a>
+          </div>
         </div>
-        <!-- Portfolio Modals-->
-        <!-- Portfolio Modal 1-->
-        <div class="portfolio-modal modal fade" id="portfolioModal1" tabindex="-1" aria-labelledby="portfolioModal1" aria-hidden="true">
-            <div class="modal-dialog modal-xl">
-                <div class="modal-content">
-                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                    <div class="modal-body text-center pb-5">
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-lg-8">
-                                    <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Conhecendo os Cachorros</h2>
-                                    <!-- Icon Divider-->
-                                    <div class="divider-custom">
-                                        <div class="divider-custom-line"></div>
-                                        <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                                        <div class="divider-custom-line"></div>
-                                    </div>
-                                    <!-- Portfolio Modal - Image-->
-                                    <img class="img-fluid rounded mb-5" src="assets/images/cachorro-adulto.jpg" alt="..." />
-                                    <!-- Portfolio Modal - Text-->
-                                    <p class="mb-4">
-                                        Os cachorros são animais muito especiais e são conhecidos como os melhores amigos do homem. Eles podem ser de muitos tamanhos, cores e raças diferentes, mas todos têm algo em comum: adoram estar com as pessoas e são muito leais.</p>
-                                    <button class="btn btn-primary" id="animal-button"  data-sound="cachorro-sound">
-                                        Som do Cachorro
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <ul class="mosaico-marcadores" id="mosaico-marcadores" aria-label="Prévia dos marcadores"></ul>
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="secao secao--escura" id="sobre">
+      <div class="container sobre">
+        <div>
+          <p class="sobretitulo">Sobre o projeto</p>
+          <h2>Aprender com os sentidos</h2>
+          <p>O RA Animals Sound nasceu para tornar o aprendizado mais envolvente e divertido. Ao ver o animal em 3D, ouvir o som que ele faz e escutar curiosidades narradas, as crianças associam imagem, som e conhecimento de um jeito natural — em casa ou na sala de aula.</p>
+          <p>O projeto é gratuito e funciona direto no navegador, sem instalar aplicativos.</p>
         </div>
-        <!-- Portfolio Modal 2-->
-
-        <audio id="cachorro-sound">
-            <source src="./sons/dog.mp3" type="audio/mpeg">
-        </audio>
-        <audio id="crocodilo-sound">
-            <source src="./sons/Kro.mp3" type="audio/mpeg">
-        </audio>
-
-        <div class="portfolio-modal modal fade" id="portfolioModal2" tabindex="-1" aria-labelledby="portfolioModal2" aria-hidden="true">
-            <div class="modal-dialog modal-xl">
-                <div class="modal-content">
-                    <div class="modal-header border-0"><button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Close"></button></div>
-                    <div class="modal-body text-center pb-5">
-                        <div class="container">
-                            <div class="row justify-content-center">
-                                <div class="col-lg-8">
-                                    <!-- Portfolio Modal - Title-->
-                                    <h2 class="portfolio-modal-title text-secondary text-uppercase mb-0">Conhecendo os Crocodilos</h2>
-                                    <!-- Icon Divider-->
-                                    <div class="divider-custom">
-                                        <div class="divider-custom-line"></div>
-                                        <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-                                        <div class="divider-custom-line"></div>
-                                    </div>
-                                    <!-- Portfolio Modal - Image-->
-                                    <img class="img-fluid rounded mb-5" src="assets/images/croco.jpg" alt="..." />
-                                    <!-- Portfolio Modal - Text-->
-                                    <p class="mb-4">Os crocodilos são animais fascinantes que existem há milhões de anos. Eles nos ajudam a entender mais sobre a vida selvagem e a história da Terra. Com respeito e cuidado, podemos aprender muito com esses incríveis répteis.
-
-                                    </p>
-                                    <button class="btn btn-primary" id="animal-button" data-sound="crocodilo-sound">
-                                        Som do Crocodilo
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="sobre__cartao">
+          <h3>Sua opinião ajuda</h3>
+          <p>Usou o RA Animals Sound? Responda a pesquisa de satisfação — leva só 5 minutos.</p>
+          <a class="btn btn-primario" href="https://forms.gle/CzRUbVvhceEniY7s9" target="_blank" rel="noopener">Responder pesquisa</a>
         </div>
-        
-        <!-- Bootstrap core JS-->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
-        <script src="js/App.js"></script>
-        <script src="js/instrucoes.js"></script>
-        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
-        <!-- * *                               SB Forms JS                               * *-->
-        <!-- * * Activate your form at https://startbootstrap.com/solution/contact-forms * *-->
-        <!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *-->
-        <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
-    </body>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__linha">
+      <a class="marca marca--clara" href="#inicio">
+        <span class="marca__selo" aria-hidden="true">🦁</span>
+        <span>RA Animals <strong>Sound</strong></span>
+      </a>
+      <p>Desenvolvido por Leonardo Lopes · © <span id="ano">2026</span></p>
+      <div class="rodape__redes">
+        <a class="botao-icone" href="https://github.com/LeonardoDev-df" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        </a>
+        <a class="botao-icone" href="https://www.linkedin.com/in/leonardo-lopes-borges/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/animais.js"></script>
+  <script src="js/nucleo.js"></script>
+  <script src="js/inicio.js"></script>
+  <script src="js/instalar.js"></script>
+</body>
 </html>

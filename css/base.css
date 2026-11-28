@@ -1,0 +1,229 @@
+/* ==========================================================================
+   RA Animals Sound — base compartilhada (tokens, botões, tela do navegador)
+   ========================================================================== */
+:root {
+  --verde-950: #0a201a;
+  --verde-900: #0f2e24;
+  --verde-800: #164234;
+  --verde-700: #1d5c45;
+  --verde-500: #2f8f68;
+  --verde-200: #bfe3d2;
+  --verde-100: #e6f4ee;
+  --verde-50: #f3faf6;
+  --ambar: #f5a524;
+  --ambar-escuro: #c97f06;
+  --ambar-claro: #fff3dc;
+  --tinta: #14211c;
+  --texto: #2b3a34;
+  --texto-suave: #5b6b64;
+  --borda: #dbe7e1;
+  --branco: #fff;
+
+  --fonte-titulo: "Baloo 2", "Nunito Sans", system-ui, sans-serif;
+  --fonte-texto: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --raio-p: 10px;
+  --raio: 16px;
+  --raio-g: 24px;
+  --sombra-p: 0 1px 2px rgba(10, 32, 26, 0.06), 0 2px 8px rgba(10, 32, 26, 0.06);
+  --sombra: 0 4px 12px rgba(10, 32, 26, 0.08), 0 16px 40px rgba(10, 32, 26, 0.1);
+  --transicao: 180ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--verde-50);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  color: var(--tinta);
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  letter-spacing: -0.01em;
+}
+
+a { color: var(--verde-700); }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--ambar);
+  outline-offset: 2px;
+}
+
+.icone { width: 1.25em; height: 1.25em; flex: none; }
+.icone--inline { width: 1.1em; height: 1.1em; vertical-align: -0.2em; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 0.7em 1.3em;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font: 700 1rem/1.2 var(--fonte-texto);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transicao), color var(--transicao), border-color var(--transicao), transform var(--transicao), box-shadow var(--transicao);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.7; cursor: progress; }
+
+.btn-primario {
+  background: var(--ambar);
+  color: var(--verde-950);
+  box-shadow: 0 6px 16px rgba(245, 165, 36, 0.35);
+}
+.btn-primario:hover { background: #ffb53d; }
+
+.btn-secundario {
+  background: var(--branco);
+  color: var(--verde-800);
+  border-color: var(--borda);
+}
+.btn-secundario:hover { border-color: var(--verde-500); }
+
+.btn-contorno-claro {
+  background: transparent;
+  color: var(--branco);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+.btn-contorno-claro:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--branco); }
+
+.btn--ativo { background: var(--verde-700); color: var(--branco); border-color: var(--verde-700); box-shadow: none; }
+.btn-grande { min-height: 56px; padding: 0.85em 1.8em; font-size: 1.08rem; }
+
+.botao-icone {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  flex: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.botao-icone:hover { background: rgba(15, 46, 36, 0.08); }
+
+/* ---------- Spinner ---------- */
+.spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--ambar);
+  animation: girar 0.8s linear infinite;
+  flex: none;
+}
+.spinner--pequeno { width: 18px; height: 18px; border-width: 2.5px; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Aviso (toast) ---------- */
+.aviso {
+  position: fixed;
+  left: 50%;
+  top: calc(env(safe-area-inset-top, 0px) + 72px);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-width: min(92vw, 420px);
+  padding: 0.75em 1.25em;
+  border-radius: var(--raio);
+  background: var(--verde-900);
+  color: var(--branco);
+  text-align: center;
+  font-size: 0.95rem;
+  box-shadow: var(--sombra);
+  transform: translate(-50%, -12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms, transform 220ms;
+}
+.aviso strong { font-size: 1.05rem; }
+.aviso span { opacity: 0.85; }
+.aviso--visivel { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Tela "Abra no Google Chrome" ---------- */
+html.navegador-bloqueado body > *:not(.tela-navegador) { display: none !important; }
+html.navegador-bloqueado body { overflow: hidden; }
+
+.tela-navegador {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: radial-gradient(120% 80% at 50% 0%, var(--verde-700), var(--verde-950));
+  font-family: var(--fonte-texto);
+}
+.tela-navegador__cartao {
+  width: min(100%, 440px);
+  padding: 32px 28px;
+  border-radius: var(--raio-g);
+  background: var(--branco);
+  color: var(--texto);
+  text-align: center;
+  box-shadow: var(--sombra);
+}
+.tela-navegador__icone {
+  display: inline-grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--verde-100);
+  color: var(--verde-700);
+}
+.tela-navegador h1 { font-size: 1.7rem; margin-bottom: 0.3em; }
+.tela-navegador__acoes { display: grid; gap: 10px; margin: 22px 0 16px; }
+.tela-navegador__dica { font-size: 0.9rem; color: var(--texto-suave); margin: 0 0 10px; }
+.tela-navegador__link {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: var(--raio-p);
+  background: var(--verde-50);
+  font-size: 0.8rem;
+  word-break: break-all;
+  color: var(--texto-suave);
+  user-select: all;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Diálogo de instalação (usado em todas as páginas) */
+.dialogo-instalar {
+  width: min(92vw, 420px);
+  padding: 20px;
+  border: 0;
+  border-radius: var(--raio-g);
+  box-shadow: var(--sombra);
+}
+.dialogo-instalar::backdrop { background: rgba(5, 16, 13, 0.6); }
+.dialogo-instalar .dialogo__cabecalho { display: flex; justify-content: space-between; align-items: center; }
+.dialogo-instalar h2 { margin: 0; font-size: 1.4rem; }
+.dialogo-instalar .lista-dicas { display: grid; gap: 8px; padding-left: 1.2em; }

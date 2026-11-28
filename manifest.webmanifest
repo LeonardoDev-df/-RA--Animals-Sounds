@@ -1,0 +1,22 @@
+{
+  "name": "RA Animals Sound",
+  "short_name": "RA Animais",
+  "description": "Animais em 3D com realidade aumentada, sons reais e audiodescrição.",
+  "lang": "pt-BR",
+  "start_url": "./?origem=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a201a",
+  "theme_color": "#0f2e24",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "assets/icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Realidade aumentada", "url": "./ar.html", "icons": [{ "src": "assets/icones/icone-192.png", "sizes": "192x192" }] },
+    { "name": "Animais em 3D", "url": "./visualizador.html", "icons": [{ "src": "assets/icones/icone-192.png", "sizes": "192x192" }] }
+  ]
+}

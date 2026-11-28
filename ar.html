@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2e24" />
+  <title>Realidade Aumentada · RA Animals Sound</title>
+  <meta name="description" content="Aponte a câmera para os marcadores e veja animais em 3D com sons reais." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/icones/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="RA Animais" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/experiencia.css" />
+  <script src="js/navegador.js"></script>
+</head>
+<body class="experiencia experiencia--ar">
+
+  <!-- Tela inicial: o toque do usuário libera câmera, áudio e voz no celular -->
+  <section class="tela-cheia" id="tela-inicio" aria-labelledby="ti-titulo">
+    <div class="cartao-central">
+      <span class="selo-logo" aria-hidden="true">🦁</span>
+      <h1 id="ti-titulo">Pronto para explorar?</h1>
+      <ol class="passos-mini">
+        <li>Tenha os <a href="marcadores.html">marcadores</a> impressos ou abertos em outra tela.</li>
+        <li>Toque em <strong>Abrir câmera</strong> e permita o acesso.</li>
+        <li>Aponte para um marcador e veja o animal aparecer.</li>
+      </ol>
+      <button class="btn btn-primario btn-grande" id="btn-comecar" type="button" disabled>
+        <span class="spinner spinner--pequeno" aria-hidden="true"></span><span>Preparando…</span>
+      </button>
+      <p class="dica-permissao" id="dica-permissao" hidden role="status">
+        👆 O Chrome está pedindo permissão: toque em <strong>Permitir</strong> na janela que apareceu (perto da barra de endereço).
+      </p>
+      <button class="link-discreto botao-link" type="button" data-instalar hidden>📲 Instalar como app</button>
+      <a class="link-discreto" href="./">Voltar ao início</a>
+    </div>
+  </section>
+
+  <section class="tela-cheia" id="tela-erro" hidden aria-labelledby="te-titulo">
+    <div class="cartao-central">
+      <span class="selo-logo" aria-hidden="true">📷</span>
+      <h1 id="te-titulo">Não foi possível abrir a câmera</h1>
+      <p id="te-mensagem">Verifique se o Chrome tem permissão para usar a câmera.</p>
+      <ol class="passos-mini">
+        <li>Toque no ícone ao lado do endereço do site (🔒 ou ⚙).</li>
+        <li>Em <strong>Permissões</strong>, ative a <strong>Câmera</strong>.</li>
+        <li>Recarregue a página.</li>
+      </ol>
+      <button class="btn btn-primario btn-grande" type="button" onclick="location.reload()">Tentar novamente</button>
+      <a class="link-discreto" href="visualizador.html">Ver os animais em 3D sem câmera</a>
+    </div>
+  </section>
+
+  <!-- Interface sobre a câmera -->
+  <header class="barra-topo" id="barra-topo" hidden>
+    <a class="botao-icone botao-vidro" href="./" aria-label="Sair da realidade aumentada" id="btn-sair"></a>
+    <button class="pilula botao-vidro" type="button" id="btn-album" aria-haspopup="dialog">
+      <span id="icone-album"></span><span id="contador-album">0/10</span>
+    </button>
+    <div class="barra-topo__direita">
+      <button class="botao-icone botao-vidro" type="button" id="btn-modo" aria-label="Trocar posição do marcador"></button>
+      <button class="botao-icone botao-vidro" type="button" id="btn-ajuda" aria-label="Ajuda" aria-haspopup="dialog"></button>
+    </div>
+  </header>
+
+  <div class="mira" id="mira" hidden>
+    <div class="mira__moldura" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <p class="mira__texto">Aponte a câmera para um marcador</p>
+  </div>
+
+  <div class="chip-carregando" id="chip-carregando" hidden role="status">
+    <span class="spinner spinner--pequeno" aria-hidden="true"></span>
+    <span>Carregando <strong id="chip-nome"></strong></span>
+    <span class="chip-carregando__barra"><span id="chip-progresso"></span></span>
+  </div>
+
+  <p class="dica-gestos" id="dica-gestos" hidden>Toque no animal para fazer carinho · Arraste para girar</p>
+
+  <section id="ficha" aria-label="Informações do animal"></section>
+
+  <dialog class="dialogo" id="dialogo-album" aria-labelledby="da-titulo">
+    <div class="dialogo__cabecalho">
+      <h2 id="da-titulo">Meu álbum de animais</h2>
+      <button class="botao-icone" type="button" data-fechar aria-label="Fechar"></button>
+    </div>
+    <p class="dialogo__texto" id="album-resumo"></p>
+    <ul class="grade-album" id="grade-album"></ul>
+  </dialog>
+
+  <dialog class="dialogo" id="dialogo-ajuda" aria-labelledby="dj-titulo">
+    <div class="dialogo__cabecalho">
+      <h2 id="dj-titulo">Dicas para funcionar bem</h2>
+      <button class="botao-icone" type="button" data-fechar aria-label="Fechar"></button>
+    </div>
+    <ul class="lista-dicas">
+      <li><strong>Boa iluminação:</strong> evite reflexos e sombras sobre o marcador.</li>
+      <li><strong>Marcador inteiro na tela:</strong> a borda preta precisa aparecer completa.</li>
+      <li><strong>Distância:</strong> comece a uns 30–50 cm e aproxime devagar.</li>
+      <li><strong>Posição:</strong> use o botão <span id="icone-modo-ajuda"></span> para escolher se o marcador está na <em>parede</em> (cartaz) ou na <em>mesa</em>.</li>
+      <li><strong>Interaja:</strong> toque no animal para fazer carinho, dê comida, faça ele pular ou girar. Arraste para girar e use <strong>+</strong> e <strong>−</strong> (ou dois dedos) para mudar o tamanho.</li>
+      <li><strong>Audiodescrição:</strong> o botão <strong>AD</strong> faz a descrição do animal tocar sozinha sempre que ele aparece.</li>
+    </ul>
+    <a class="btn btn-secundario" href="marcadores.html">Ver marcadores para imprimir</a>
+  </dialog>
+
+  <script src="js/animais.js"></script>
+  <script src="js/nucleo.js"></script>
+  <script src="js/ar.js"></script>
+  <script src="js/instalar.js"></script>
+</body>
+</html>

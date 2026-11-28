@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0f2e24" />
+  <title>Marcadores para imprimir · RA Animals Sound</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/icones/favicon-64.png" />
+  <link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="RA Animais" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    body { background: var(--verde-50); }
+    .cabecalho {
+      position: sticky; top: 0; z-index: 5;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      padding: 14px 20px; background: var(--verde-900); color: var(--branco);
+    }
+    .cabecalho h1 { color: var(--branco); font-size: 1.3rem; margin: 0; flex: 1; min-width: 200px; }
+    .cabecalho a.voltar { color: var(--branco); }
+    .cabecalho .acoes { display: flex; gap: 10px; flex-wrap: wrap; }
+    .aviso-uso { max-width: 900px; margin: 20px auto 0; padding: 0 20px; color: var(--texto-suave); text-align: center; }
+    .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; max-width: 1100px; margin: 24px auto 48px; padding: 0 20px; list-style: none; }
+    .item { padding: 16px; border-radius: var(--raio); background: var(--branco); box-shadow: var(--sombra-p); text-align: center; }
+    .item img { width: 100%; height: auto; }
+    .item h2 { margin: 6px 0 0; font-size: 1.3rem; }
+    .item p { margin: 0; color: var(--texto-suave); font-size: 0.85rem; }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; }
+      .cabecalho, .aviso-uso { display: none; }
+      .grade { display: block; margin: 0; padding: 0; }
+      .item { box-shadow: none; break-inside: avoid; page-break-inside: avoid; height: 128mm; padding: 4mm 0; }
+      .item img { width: 110mm; margin: 0 auto; }
+    }
+  </style>
+  <script src="js/navegador.js"></script>
+</head>
+<body>
+  <header class="cabecalho">
+    <a class="voltar" href="./">← Início</a>
+    <h1>Marcadores para imprimir</h1>
+    <div class="acoes">
+      <button class="btn btn-primario" type="button" onclick="window.print()">Imprimir</button>
+      <a class="btn btn-contorno-claro" href="Marcadores.pdf" download>Baixar PDF</a>
+    </div>
+  </header>
+  <p class="aviso-uso">Imprima em papel branco (2 marcadores por folha A4). Você também pode abrir esta página em um computador ou tablet e apontar o celular para a tela.</p>
+  <ul class="grade" id="grade"></ul>
+  <script src="js/animais.js"></script>
+  <script>
+    document.getElementById("grade").innerHTML = window.ANIMAIS.map(function (a) {
+      return '<li class="item"><img src="' + a.marcador + '.png" alt="Marcador: ' + a.nome + '" width="512" height="512" />' +
+        "<h2>" + a.emoji + " " + a.nome + "</h2><p>RA Animals Sound</p></li>";
+    }).join("");
+  </script>
+  <script src="js/instalar.js"></script>
+</body>
+</html>
