@@ -119,7 +119,31 @@
     }
   }
 
+  /* O AR.js dimensiona a cena (o <body>) sempre em 4:3, mas em pé o celular entrega o vídeo
+     em 3:4. Aí o vídeo e a cena ficam com tamanhos diferentes: a imagem sai deslocada e o
+     animal não fica em cima do marcador. Aqui a cena passa a ter exatamente o tamanho do vídeo. */
+  function alinharCenaAoVideo() {
+    var video = document.getElementById("arjs-video") || document.querySelector("body > video");
+    if (!video || !video.videoWidth) return;
+    var largura = window.innerWidth, altura = window.innerHeight;
+    var proporcao = video.videoWidth / video.videoHeight;
+    var w, h;
+    if (largura / altura < proporcao) { h = altura; w = altura * proporcao; }
+    else { w = largura; h = largura / proporcao; }
+    var estilo = { width: w + "px", height: h + "px", marginLeft: (largura - w) / 2 + "px", marginTop: (altura - h) / 2 + "px" };
+    [video, document.body].forEach(function (el) { Object.assign(el.style, estilo); });
+    if (cena && cena.resize) cena.resize(); // a cena (embedded) acompanha o tamanho do body
+  }
+  function agendarAlinhamento() {
+    // Depois do ajuste do próprio AR.js (que roda no mesmo evento).
+    setTimeout(alinharCenaAoVideo, 50);
+    setTimeout(alinharCenaAoVideo, 500);
+  }
+  window.addEventListener("resize", agendarAlinhamento);
+  window.addEventListener("orientationchange", agendarAlinhamento);
+
   window.addEventListener("arjs-video-loaded", function () {
+    agendarAlinhamento();
     cameraPronta = true;
     clearTimeout(timerLimite);
     $("tela-inicio").hidden = true;

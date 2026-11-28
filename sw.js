@@ -3,7 +3,7 @@
  * - Modelos 3D, marcadores, ícones e bibliotecas (CDN): cache primeiro (arquivos grandes que mudam pouco).
  * Ao mudar arquivos do site, aumente VERSAO para limpar o cache antigo.
  */
-const VERSAO = "ras-v3";
+const VERSAO = "ras-v4";
 const CACHE_APP = VERSAO + "-app";
 const CACHE_ARQUIVOS = VERSAO + "-arquivos";
 
@@ -57,7 +57,8 @@ function cachePrimeiro(req, nomeCache) {
 }
 
 function redePrimeiro(req) {
-  return fetch(req).then((resp) => {
+  // no-cache: sempre confere com o servidor (evita CSS/JS antigos guardados pelo navegador).
+  return fetch(req.mode === "navigate" ? req : new Request(req, { cache: "no-cache" })).then((resp) => {
     if (resp.ok) {
       const copia = resp.clone();
       caches.open(CACHE_APP).then((c) => c.put(req, copia));
