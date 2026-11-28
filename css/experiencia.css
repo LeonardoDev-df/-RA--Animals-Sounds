@@ -441,9 +441,9 @@ body.experiencia--ar { position: static; inset: auto; }
 /* ---------- Painel de interação ---------- */
 .interacoes {
   display: grid;
-  grid-template-columns: repeat(4, 1fr) auto;
-  gap: 6px;
-  margin-top: 10px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
 }
 .interacoes button {
   display: grid;
@@ -461,21 +461,33 @@ body.experiencia--ar { position: static; inset: auto; }
   -webkit-tap-highlight-color: transparent;
   transition: transform var(--transicao), background var(--transicao);
 }
+.interacoes button, .zoom button { touch-action: manipulation; }
 .interacoes button:hover { background: var(--verde-100); }
-.interacoes button:active { transform: scale(0.92); }
+.interacoes button:active { background: var(--verde-100); }
 .interacoes__icone { font-size: 1.35rem; line-height: 1.1; }
-.interacoes__zoom {
+/* Zoom: linha própria, botões grandes e afastados */
+.zoom {
   display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 4px;
+  grid-template-columns: 64px 1fr 64px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
 }
-.interacoes__zoom button {
-  min-height: 26px;
-  width: 44px;
-  padding: 0;
+.zoom button {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border: 0;
+  border-radius: 999px;
   background: var(--verde-100);
+  color: var(--verde-800);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-.interacoes__zoom .icone { width: 18px; height: 18px; }
+.zoom button:active { background: var(--verde-50); }
+.zoom button:disabled { opacity: 0.35; cursor: default; }
+.zoom .icone { width: 22px; height: 22px; }
+.zoom__valor { text-align: center; font: 800 0.9rem var(--fonte-texto); color: var(--verde-800); }
 
 /* ---------- Partículas de reação ---------- */
 .particula {

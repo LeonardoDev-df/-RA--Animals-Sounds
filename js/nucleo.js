@@ -338,10 +338,11 @@
         '<button type="button" data-interacao="carinho"><span class="interacoes__icone" aria-hidden="true">🤗</span><span>Carinho</span></button>' +
         '<button type="button" data-interacao="pular"><span class="interacoes__icone" aria-hidden="true">⭐</span><span>Pular</span></button>' +
         '<button type="button" data-interacao="girar"><span class="interacoes__icone" aria-hidden="true">🔄</span><span>Girar</span></button>' +
-        '<div class="interacoes__zoom" role="group" aria-label="Tamanho do animal">' +
-          '<button type="button" data-interacao="menor" aria-label="Diminuir o animal">' + icone("menos") + "</button>" +
-          '<button type="button" data-interacao="maior" aria-label="Aumentar o animal">' + icone("mais") + "</button>" +
-        "</div>" +
+      "</div>" +
+      '<div class="zoom" role="group" aria-label="Tamanho do animal">' +
+        '<button type="button" data-interacao="menor" aria-label="Diminuir o animal">' + icone("menos") + "</button>" +
+        '<span class="zoom__valor" data-zoom-valor aria-live="polite">Tamanho 100%</span>' +
+        '<button type="button" data-interacao="maior" aria-label="Aumentar o animal">' + icone("mais") + "</button>" +
       "</div>";
 
     var self = this;
@@ -363,7 +364,7 @@
     this.btnExpandir.addEventListener("click", function () {
       self.expandir(self.detalhes.hidden);
     });
-    container.querySelector(".interacoes").addEventListener("click", function (e) {
+    container.addEventListener("click", function (e) {
       var b = e.target.closest("[data-interacao]");
       if (!b || !self.animal) return;
       var r = b.getBoundingClientRect();
@@ -440,11 +441,34 @@
       var p = lista();
       return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
     }
+    var escalaDestino = null; // zoom pelos botões: anima até este valor
+    var animando = false;
+    var fimPinca = 0;          // ao tirar um dedo da pinça, ignora o giro por um instante
+
+    function limitar(s) { return Math.max(min, Math.min(max, s)); }
     function escalaAtual() { return alvo ? alvo.object3D.scale.x : 1; }
+    function mostrarEscala(s) {
+      document.querySelectorAll("[data-zoom-valor]").forEach(function (el) {
+        el.textContent = "Tamanho " + Math.round(s * 100) + "%";
+      });
+      document.querySelectorAll('[data-interacao="menor"]').forEach(function (b) { b.disabled = s <= min + 0.001; });
+      document.querySelectorAll('[data-interacao="maior"]').forEach(function (b) { b.disabled = s >= max - 0.001; });
+    }
     function aplicarEscala(s) {
       if (!alvo) return;
-      s = Math.max(min, Math.min(max, s));
+      s = limitar(s);
+      escalaDestino = null;
       alvo.object3D.scale.set(s, s, s);
+      mostrarEscala(s);
+    }
+    function animarEscala() {
+      if (!alvo || escalaDestino === null) { animando = false; return; }
+      var atual = escalaAtual();
+      var prox = atual + (escalaDestino - atual) * 0.25;
+      if (Math.abs(escalaDestino - prox) < 0.003) prox = escalaDestino;
+      alvo.object3D.scale.set(prox, prox, prox);
+      if (prox === escalaDestino) { escalaDestino = null; animando = false; return; }
+      requestAnimationFrame(animarEscala);
     }
 
     superficie.style.touchAction = "none";
@@ -452,14 +476,14 @@
       ponteiros[e.pointerId] = { x: e.clientX, y: e.clientY };
       inicioToque = lista().length === 1 ? { x: e.clientX, y: e.clientY, t: Date.now(), moveu: false } : null;
       if (superficie.setPointerCapture) { try { superficie.setPointerCapture(e.pointerId); } catch (_) {} }
-      if (lista().length === 2) { distInicial = distancia(); escalaInicial = escalaAtual(); }
+      if (lista().length === 2) { distInicial = distancia(); escalaInicial = escalaAtual(); escalaDestino = null; }
       aoInteragir();
     });
     superficie.addEventListener("pointermove", function (e) {
       var p = ponteiros[e.pointerId];
       if (!p || !alvo) return;
       var n = lista().length;
-      if (n === 1) {
+      if (n === 1 && Date.now() - fimPinca > 250) {
         alvo.object3D.rotation.y += (e.clientX - p.x) * 0.012;
         if (inicioToque && Math.hypot(e.clientX - inicioToque.x, e.clientY - inicioToque.y) > 10) inicioToque.moveu = true;
       }
@@ -468,8 +492,12 @@
       if (n === 2 && distInicial > 0) aplicarEscala(escalaInicial * distancia() / distInicial);
     });
     function soltar(e) {
+      if (!ponteiros[e.pointerId]) return;
+      if (lista().length === 2) fimPinca = Date.now();
       delete ponteiros[e.pointerId];
       distInicial = 0;
+      // Se ainda há dois dedos (três tocaram), recomeça a pinça a partir daqui.
+      if (lista().length === 2) { distInicial = distancia(); escalaInicial = escalaAtual(); }
     }
     superficie.addEventListener("pointerup", function (e) {
       var toque = inicioToque;
@@ -477,7 +505,7 @@
       inicioToque = null;
       if (toque && !toque.moveu && Date.now() - toque.t < 350) aoTocar(e.clientX, e.clientY);
     });
-    superficie.addEventListener("pointercancel", soltar);
+    superficie.addEventListener("pointercancel", function (e) { soltar(e); inicioToque = null; });
     superficie.addEventListener("wheel", function (e) {
       if (!alvo) return;
       e.preventDefault();
@@ -486,15 +514,28 @@
     }, { passive: false });
 
     return {
-      definirAlvo: function (el) { alvo = el; },
+      definirAlvo: function (el) {
+        alvo = el;
+        escalaDestino = null;
+        mostrarEscala(escalaAtual());
+      },
       redefinir: function (giroInicial) {
         if (!alvo) return;
         alvo.object3D.rotation.y = giroInicial || 0;
-        alvo.object3D.scale.set(1, 1, 1);
+        aplicarEscala(1);
       },
       ativo: function () { return lista().length > 0; },
-      /** Aumenta (fator > 1) ou diminui (fator < 1) o animal; devolve a escala final. */
-      zoom: function (fator) { aplicarEscala(escalaAtual() * fator); return escalaAtual(); },
+      /** Aumenta (fator > 1) ou diminui (fator < 1) o animal com animação; devolve a escala final. */
+      zoom: function (fator) {
+        if (!alvo) return 1;
+        // Toques seguidos somam a partir do destino, não do meio da animação.
+        var base = escalaDestino !== null ? escalaDestino : escalaAtual();
+        var destino = limitar(Math.round(base * fator * 20) / 20);
+        escalaDestino = destino;
+        mostrarEscala(destino);
+        if (!animando) { animando = true; requestAnimationFrame(animarEscala); }
+        return destino;
+      },
     };
   }
 
@@ -513,8 +554,8 @@
     if (!alvo) return;
     if (acao === "maior" || acao === "menor") {
       if (!alvo.gestos) return;
-      var escala = alvo.gestos.zoom(acao === "maior" ? 1.25 : 0.8);
-      Aviso("<strong>Tamanho: " + Math.round(escala * 100) + "%</strong>", 1100);
+      alvo.gestos.zoom(acao === "maior" ? 1.25 : 0.8);
+      if (navigator.vibrate) navigator.vibrate(10);
       return;
     }
     if (!alvo.carregado || !alvo.efeito) return;
